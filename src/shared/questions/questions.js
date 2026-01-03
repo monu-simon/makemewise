@@ -9,7 +9,7 @@ export const questions = [
         key: 'q2',
         question: "How much time do you have?",
         questionDescription: "Be honest about your time constraints",
-        options: ["Quick Hit", "Perfect Break", "Deep Dive", "Time is no object"],
+        options: ["Quick Hit (Under 10mins)", "Perfect Break (10 - 30 mins)", "Deep Dive (30 - 60 mins)", "Time is no object "],
     },
     {
         key: 'q3',

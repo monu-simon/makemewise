@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import Result from './shared/Result.jsx';
 import Loading from './shared/Loading.jsx';
 import './App.css';
 import Bar from './shared/Bar.jsx';
@@ -15,6 +16,8 @@ function App() {
   const [isComplete, setIsComplete] = useState(false);
   const ai = new GoogleGenAI({ apiKey: 'AIzaSyCmd7bAfmjItO-Rx3b_R2K6iAW-lIy3Luc' });
   const [loading, setLoading] = useState(false);
+  const [recommendation, setRecommendation] = useState(null);
+  const [showResult, setShowResult] = useState(false);
 
   const handleAnswerSelect = (answer) => {
     setAnswers((prev) => ({ ...prev, [questions[currentIndex].key]: answer }));
@@ -26,7 +29,7 @@ function App() {
   }
 
   // Set to true to use the mock response, false to use the real API
-  const USE_MOCK = true;
+  const USE_MOCK = false;
 
   async function fetchRecommendation(answers) {
     setLoading(true);
@@ -39,9 +42,9 @@ function App() {
         estimatedDuration: "15 minutes",
         whyThisFitsToday: "You wanted to learn something meaningful during a short break, and this video explains a complex tech topic in a clear, engaging way. Veritasium’s expert-led analysis matches your preference for depth without feeling overwhelming, making it perfect for focused curiosity without a long commitment."
       };
-      console.log("Mocked Recommendation Response:", mockResponse);
+      setRecommendation(mockResponse);
+      setShowResult(true);
       setLoading(false);
-      // You can set this mockResponse to state if you want to display it in the UI
     } else {
       // Real API call
       const prompt = `You are a recommendation engine for a product called makemewise.com.
@@ -78,7 +81,34 @@ If multiple good options exist, choose the BEST single match.
           model: "gemini-3-pro-preview",
           contents: prompt
         })
-        console.log("AI Recommendation Response:", response.text);
+        // Parse response.text to extract the recommendation object
+        // Example response.text:
+        // - **Video Title:** The Backward Brain Bicycle
+        // - **Channel Name:** SmarterEveryDay
+        // - **Estimated Duration:** 8 minutes
+        // - **Why this video fits today:** ...
+        const text = response.text || '';
+        const titleMatch = text.match(/\*\*Video Title:\*\* ([^\n]+)/);
+        const channelMatch = text.match(/\*\*Channel Name:\*\* ([^\n]+)/);
+        const durationMatch = text.match(/\*\*Estimated Duration:\*\* ([^\n]+)/);
+  // Support multi-line and colon variations for 'Why this video fits today'
+  const whyMatch = text.match(/\*\*Why this video fits today:\*\*([\s\S]*?)(?=(\*\*|$))/);
+
+  const videoTitle = titleMatch ? titleMatch[1].trim() : '';
+  const channelName = channelMatch ? channelMatch[1].trim() : '';
+  const estimatedDuration = durationMatch ? durationMatch[1].trim() : '';
+  const whyThisFitsToday = whyMatch ? whyMatch[1].replace(/^\s*:?\s*/, '').trim() : '';
+        // Build YouTube search URL
+        const videoUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(videoTitle + ' ' + channelName)}`;
+
+        setRecommendation({
+          videoTitle,
+          channelName,
+          estimatedDuration,
+          whyThisFitsToday,
+          videoUrl
+        });
+        setShowResult(true);
       } finally {
         setLoading(false);
       }
@@ -99,6 +129,8 @@ If multiple good options exist, choose the BEST single match.
         <div className="content">
           {loading ? (
             <Loading />
+          ) : showResult ? (
+            <Result recommendation={recommendation} />
           ) : (
             <QuestionCard question={questions[currentIndex]} onAnswerSelect={handleAnswerSelect} />
           )}
