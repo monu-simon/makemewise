@@ -14,7 +14,8 @@ function App() {
   const [answers, setAnswers] = useState({});
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isComplete, setIsComplete] = useState(false);
-  const ai = new GoogleGenAI({ apiKey: 'AIzaSyCmd7bAfmjItO-Rx3b_R2K6iAW-lIy3Luc' });
+  const apiKey = import.meta.env.VITE_GOOGLE_API_KEY;
+  const ai = new GoogleGenAI({ apiKey });
   const [loading, setLoading] = useState(false);
   const [recommendation, setRecommendation] = useState(null);
   const [showResult, setShowResult] = useState(false);
