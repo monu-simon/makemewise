@@ -25,9 +25,26 @@ function App() {
     }
   }
 
+  // Set to true to use the mock response, false to use the real API
+  const USE_MOCK = true;
+
   async function fetchRecommendation(answers) {
     setLoading(true);
-    const prompt = `You are a recommendation engine for a product called makemewise.com.
+    if (USE_MOCK) {
+      // Mocked API response
+      await new Promise((resolve) => setTimeout(resolve, 1200)); // simulate network delay
+      const mockResponse = {
+        videoTitle: "Why No One Can Build a Quantum Computer Yet",
+        channelName: "Veritasium",
+        estimatedDuration: "15 minutes",
+        whyThisFitsToday: "You wanted to learn something meaningful during a short break, and this video explains a complex tech topic in a clear, engaging way. Veritasium’s expert-led analysis matches your preference for depth without feeling overwhelming, making it perfect for focused curiosity without a long commitment."
+      };
+      console.log("Mocked Recommendation Response:", mockResponse);
+      setLoading(false);
+      // You can set this mockResponse to state if you want to display it in the UI
+    } else {
+      // Real API call
+      const prompt = `You are a recommendation engine for a product called makemewise.com.
 
 Your task:
 Suggest exactly ONE YouTube video that best matches the user's current mindset and time.
@@ -55,15 +72,16 @@ Output format:
 
 If multiple good options exist, choose the BEST single match.
 `;
-    try {
-      console.log("Fetching AI Recommendation with prompt:", prompt);
-      const response = await ai.models.generateContent({
-        model: "gemini-3-pro-preview",
-        contents: prompt
-      })
-      console.log("AI Recommendation Response:", response.text);
-    } finally {
-      setLoading(false);
+      try {
+        console.log("Fetching AI Recommendation with prompt:", prompt);
+        const response = await ai.models.generateContent({
+          model: "gemini-3-pro-preview",
+          contents: prompt
+        })
+        console.log("AI Recommendation Response:", response.text);
+      } finally {
+        setLoading(false);
+      }
     }
   }
 
