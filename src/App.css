@@ -34,7 +34,7 @@
 
 .progress-bar {
   height: 100%;
-  background-color: red;
+  background-color: #b870ff;
   width: 0;
   transition: width 0.5s ease-in-out;
 }
@@ -54,7 +54,7 @@
 }
 
 .active {
-  background-color: red;
+  background-color: #b870ff;
   animation: stepPop 0.35s ease;
 }
 
@@ -117,7 +117,7 @@
 
 .option:hover {
   cursor: pointer;
-  border: 1px solid red;
+  border: 1px solid #b870ff;
   transform: scale(1.05);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
 }
@@ -131,7 +131,7 @@
 .logo {
   font-family: 'Cedarville Cursive', cursive;
   font-size: 2rem;
-    color: red;
+  color: #b870ff;
 }
 
 @media (max-width: 768px) {

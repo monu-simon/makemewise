@@ -49,30 +49,23 @@ function App() {
       setLoading(false);
     } else {
       // Real API call
-  const prompt = getRecommendationPrompt(answers);
+      const prompt = getRecommendationPrompt(answers);
       try {
-        console.log("Fetching AI Recommendation with prompt:", prompt);
         const response = await ai.models.generateContent({
           model: "gemini-2.0-flash",
           contents: prompt
         })
-        // Parse response.text to extract the recommendation object
-        // Example response.text:
-        // - **Video Title:** The Backward Brain Bicycle
-        // - **Channel Name:** SmarterEveryDay
-        // - **Estimated Duration:** 8 minutes
-        // - **Why this video fits today:** ...
         const text = response.text || '';
-    // Support both '- Video Title:' and '**Video Title:**' formats
-    const titleMatch = text.match(/(?:\*\*|-)\s*Video Title:?\s*(.*?)\s*(?:\*\*|\n|$)/i);
-    const channelMatch = text.match(/(?:\*\*|-)\s*Channel Name:?\s*(.*?)\s*(?:\*\*|\n|$)/i);
-    const durationMatch = text.match(/(?:\*\*|-)\s*Estimated Duration:?\s*(.*?)\s*(?:\*\*|\n|$)/i);
-    const whyMatch = text.match(/(?:\*\*|-)\s*Why this video fits today:?\s*([\s\S]*?)(?=(?:\*\*|-|$))/i);
+        // Support both '- Video Title:' and '**Video Title:**' formats
+        const titleMatch = text.match(/(?:\*\*|-)\s*Video Title:?\s*(.*?)\s*(?:\*\*|\n|$)/i);
+        const channelMatch = text.match(/(?:\*\*|-)\s*Channel Name:?\s*(.*?)\s*(?:\*\*|\n|$)/i);
+        const durationMatch = text.match(/(?:\*\*|-)\s*Estimated Duration:?\s*(.*?)\s*(?:\*\*|\n|$)/i);
+        const whyMatch = text.match(/(?:\*\*|-)\s*Why this video fits today:?\s*([\s\S]*?)(?=(?:\*\*|-|$))/i);
 
-    const videoTitle = titleMatch ? titleMatch[1].trim() : '';
-    const channelName = channelMatch ? channelMatch[1].trim() : '';
-    const estimatedDuration = durationMatch ? durationMatch[1].trim() : '';
-    const whyThisFitsToday = whyMatch ? whyMatch[1].replace(/^\s*:?\s*/, '').trim() : '';
+        const videoTitle = titleMatch ? titleMatch[1].trim() : '';
+        const channelName = channelMatch ? channelMatch[1].trim() : '';
+        const estimatedDuration = durationMatch ? durationMatch[1].trim() : '';
+        const whyThisFitsToday = whyMatch ? whyMatch[1].replace(/^\s*:?\s*/, '').trim() : '';
         // Build YouTube search URL
         const videoUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(videoTitle + ' ' + channelName)}`;
 
@@ -92,7 +85,6 @@ function App() {
 
   useEffect(() => {
     if (isComplete) {
-      console.log("Questionnaire complete. Answers:", answers);
       fetchRecommendation(answers);
     }
   }, [currentIndex, isComplete]);
