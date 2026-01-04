@@ -28,6 +28,8 @@
 
 .progress-header {
   display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
 .progress-bar {
@@ -126,6 +128,12 @@
   gap: 10px;
 }
 
+.logo {
+  font-family: 'Cedarville Cursive', cursive;
+  font-size: 2rem;
+    color: red;
+}
+
 @media (max-width: 768px) {
   .progress-container {
     width: 100%;
@@ -140,5 +148,9 @@
     display: flex;
     justify-content: center;
     align-items: center;
+  }
+  .logo {
+    font-size: 1.5rem;
+    padding-right: 20px;
   }
 }

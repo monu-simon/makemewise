@@ -22,6 +22,9 @@ const Bar = ({ activeStep, totalSteps }) => {
                         })
                     }
                 </div>
+                <div className='logo'>
+                    <span>makemewise</span>
+                </div>
             </div>
             <div className="progress-bar-wrapper">
                 <div
