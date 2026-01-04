@@ -79,7 +79,7 @@ If multiple good options exist, choose the BEST single match.
       try {
         console.log("Fetching AI Recommendation with prompt:", prompt);
         const response = await ai.models.generateContent({
-          model: "gemini-3-pro-preview",
+          model: "gemini-2.0-flash",
           contents: prompt
         })
         // Parse response.text to extract the recommendation object
@@ -89,16 +89,16 @@ If multiple good options exist, choose the BEST single match.
         // - **Estimated Duration:** 8 minutes
         // - **Why this video fits today:** ...
         const text = response.text || '';
-        const titleMatch = text.match(/\*\*Video Title:\*\* ([^\n]+)/);
-        const channelMatch = text.match(/\*\*Channel Name:\*\* ([^\n]+)/);
-        const durationMatch = text.match(/\*\*Estimated Duration:\*\* ([^\n]+)/);
-  // Support multi-line and colon variations for 'Why this video fits today'
-  const whyMatch = text.match(/\*\*Why this video fits today:\*\*([\s\S]*?)(?=(\*\*|$))/);
+    // Support both '- Video Title:' and '**Video Title:**' formats
+    const titleMatch = text.match(/(?:\*\*|-)\s*Video Title:?\s*(.*?)\s*(?:\*\*|\n|$)/i);
+    const channelMatch = text.match(/(?:\*\*|-)\s*Channel Name:?\s*(.*?)\s*(?:\*\*|\n|$)/i);
+    const durationMatch = text.match(/(?:\*\*|-)\s*Estimated Duration:?\s*(.*?)\s*(?:\*\*|\n|$)/i);
+    const whyMatch = text.match(/(?:\*\*|-)\s*Why this video fits today:?\s*([\s\S]*?)(?=(?:\*\*|-|$))/i);
 
-  const videoTitle = titleMatch ? titleMatch[1].trim() : '';
-  const channelName = channelMatch ? channelMatch[1].trim() : '';
-  const estimatedDuration = durationMatch ? durationMatch[1].trim() : '';
-  const whyThisFitsToday = whyMatch ? whyMatch[1].replace(/^\s*:?\s*/, '').trim() : '';
+    const videoTitle = titleMatch ? titleMatch[1].trim() : '';
+    const channelName = channelMatch ? channelMatch[1].trim() : '';
+    const estimatedDuration = durationMatch ? durationMatch[1].trim() : '';
+    const whyThisFitsToday = whyMatch ? whyMatch[1].replace(/^\s*:?\s*/, '').trim() : '';
         // Build YouTube search URL
         const videoUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(videoTitle + ' ' + channelName)}`;
 
