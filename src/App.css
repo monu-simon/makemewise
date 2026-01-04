@@ -78,21 +78,20 @@
   }
 }
 
+
 .question-container {
   padding-left: 10px;
-  font-family: "Cedarville Cursive", cursive;
 }
 
 .question-title {
-  font-family: "Cedarville Cursive", cursive;
-  font-weight: 400;
-  font-style: normal;
+  font-weight: bold;
+  font-style: italic;
   padding: 0;
   margin: 0;
 }
 
 .question-description {
-  color: #cccccc;
+  color: grey;
 }
 
 .content {
