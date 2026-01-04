@@ -7,6 +7,7 @@ import QuestionCard from './shared/questions/QuestionCard.jsx';
 import { questions } from './shared/questions/questions.js';
 import { getRecommendationPrompt } from './shared/helper.js';
 import { GoogleGenAI } from "@google/genai";
+import { searchYouTube } from './shared/youtubeApi.js';
 
 
 function App() {
@@ -66,7 +67,15 @@ function App() {
         const channelName = channelMatch ? channelMatch[1].trim() : '';
         const estimatedDuration = durationMatch ? durationMatch[1].trim() : '';
         const whyThisFitsToday = whyMatch ? whyMatch[1].replace(/^\s*:?\s*/, '').trim() : '';
-        // Build YouTube search URL
+        // Call YouTube API with videoTitle as the query
+        let youtubeResult = null;
+        try {
+          youtubeResult = await searchYouTube(videoTitle, 'AIzaSyCgKbFzDrRaEEz8GBpGleW8VlRgQaD9kRw', 5);
+        } catch (err) {
+          youtubeResult = { error: err.message };
+        }
+
+        // Build YouTube search URL (fallback)
         const videoUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(videoTitle + ' ' + channelName)}`;
 
         setRecommendation({
@@ -74,7 +83,8 @@ function App() {
           channelName,
           estimatedDuration,
           whyThisFitsToday,
-          videoUrl
+          videoUrl,
+          youtubeResult
         });
         setShowResult(true);
       } finally {
